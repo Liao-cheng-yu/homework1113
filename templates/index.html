@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>所有日記</h2>
+{% if diaries %}
+    <div class="row">
+        {% for d in diaries %}
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>{{ d.date }} ☁ {{ d.weather }}</h5>
+                    <img src="{{ url_for('static', filename='icons/' + d.mood + '.png') }}" alt="{{ d.mood }}" width="30">
+                    <p class="mt-2">{{ d.content }}</p>
+                    <small class="text-muted">建立於 {{ d.created_at }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>目前還沒有日記喔！</p>
+{% endif %}
+{% endblock %}

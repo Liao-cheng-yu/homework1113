@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>新增日記</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>日期</label>
+        <input type="date" name="date" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>天氣</label>
+        <input type="text" name="weather" class="form-control" placeholder="晴 / 雨 / 多雲..." required>
+    </div>
+    <div class="mb-3">
+        <label>心情</label>
+        <select name="mood" class="form-select">
+            <option value="happy">😀 開心</option>
+            <option value="sad">😢 難過</option>
+            <option value="normal">😐 普通</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>內容</label>
+        <textarea name="content" class="form-control" rows="5" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">儲存</button>
+</form>
+{% endblock %}
